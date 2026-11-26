@@ -16,9 +16,7 @@ import CardItem from "../components/ui/CardItem";
 import TextCard from "../components/ui/TextCard";
 import SessionDetails from "../components/ui/SessionDetails";
 import SessionItem from "../components/ui/SessionItem";
-import SessionListControls, {
-  SessionPageSizeSelect,
-} from "../components/ui/SessionListControls";
+import SessionListControls, {SessionPageSizeSelect} from "../components/ui/SessionListControls";
 import TextArea from "../components/ui/TextArea";
 import Icon from "../components/ui/Icon";
 import DataRow from "../components/ui/DataRow";
@@ -655,7 +653,7 @@ export default function ViewPatient() {
             <div
               role="region"
               aria-label="Detalhes da sessão selecionada"
-              className="session-sheet-backdrop fixed inset-0 z-40 flex min-w-0 items-end bg-black/50 lg:static lg:col-start-2 lg:block lg:bg-transparent"
+              className="session-sheet-backdrop fixed inset-0 z-40 flex min-w-0 items-end bg-black/50 lg:static lg:z-auto lg:col-start-2 lg:block lg:bg-transparent"
             >
               <button
                 type="button"

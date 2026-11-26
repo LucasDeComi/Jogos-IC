@@ -33,7 +33,7 @@ export default function PatientCard({ color, patient }) {
         </div>
       </section>
       <hr />
-      <section className="grid grid-cols-2 items-start gap-x-3 gap-y-4 sm:grid-cols-3">
+      <section className="grid grid-cols-2 items-start gap-x-3 gap-y-4 sm:flex sm:justify-between sm:items-center">
         <PatientCardItem
           icon={calendar}
           title="IDADE"

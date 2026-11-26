@@ -30,7 +30,7 @@ export default function PatientList() {
         </Button>
       </div>
       <hr />
-      <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3 sm:gap-5">
+      <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4 sm:gap-5 md:grid-cols-[repeat(auto-fit,minmax(min(100%,350px),1fr))]">
         {patients && patients.map((patient, index) => (
           <PatientCard
             color={profileColorValues[index % profileColorValues.length]}
