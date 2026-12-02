@@ -35,6 +35,7 @@ export default function PatientList() {
           <PatientCard
             color={profileColorValues[index % profileColorValues.length]}
             patient={patient}
+            onClick={() => navigate(`/app/patients/${patient.id}`)}
           />
         ))}
       </div>

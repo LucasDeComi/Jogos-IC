@@ -5,6 +5,7 @@ import Link from "../ui/AsideLink";
 import Icon from "../ui/Icon";
 import logo from "../../assets/icons/darkLogo.png";
 import patients from "../../assets/icons/patients.svg";
+import person from "../../assets/icons/person.svg";
 import settings from "../../assets/icons/settings.svg";
 import quit from "../../assets/icons/quit.svg";
 
@@ -52,6 +53,9 @@ export default function Aside() {
             <Link to="/app/patients" icon={patients} collapsed={isCollapsed}>
               Pacientes
             </Link>
+            <Link to="/app/therapist" icon={person} collapsed={isCollapsed}>
+              Perfil
+            </Link>
           </div>
           <div className="flex w-full flex-col gap-2">
             <Link to="/app/settings" icon={settings} collapsed={isCollapsed}>
@@ -71,6 +75,10 @@ export default function Aside() {
         <NavLink to="/app/patients" className={mobileLinkClass}>
           <Icon src={patients} size={19} color="currentColor" />
           <span>Pacientes</span>
+        </NavLink>
+        <NavLink to="/app/therapist" className={mobileLinkClass}>
+          <Icon src={person} size={19} color="currentColor" />
+          <span>Perfil</span>
         </NavLink>
         <NavLink to="/app/settings" className={mobileLinkClass}>
           <Icon src={settings} size={19} color="currentColor" />

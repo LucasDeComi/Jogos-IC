@@ -2,6 +2,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { TherapistContext } from "../../context/TherapistContext";
 import User from "../../utils/User";
+import ProfilePicture from "../ui/ProfilePicture";
 import Button from "../ui/HeaderButton";
 import Select from "../ui/Select";
 import Panel from "../ui/Panel";
@@ -99,9 +100,10 @@ export default function Header() {
                             onClick={() => setIsProfileMenuOpen((isOpen) => !isOpen)}
                             className="flex items-center gap-1.5 rounded-xl px-2 py-1.5 transition-colors duration-200 hover:bg-(--input) sm:gap-2 sm:px-2.5"
                         >
-                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-(--transparent) text-xs font-bold text-(--primary) sm:h-8 sm:w-8 sm:text-[13px]">
-                                {therapistIdentity.getInitials()}
-                            </span>
+                            <ProfilePicture
+                                name={therapist.name}
+                                className="h-7 w-7 text-xs sm:h-8 sm:w-8 sm:text-[13px]"
+                            />
                             <div className="hidden max-w-40 flex-col gap-0.5 overflow-hidden text-left sm:flex">
                                 <h4 className="truncate text-[13px] font-semibold text-(--text)">
                                     {therapistIdentity.getName()}
@@ -122,9 +124,8 @@ export default function Header() {
                                 <button
                                     type="button"
                                     role="menuitem"
-                                    disabled
-                                    title="Em breve"
-                                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-(--text) opacity-60 cursor-not-allowed"
+                                    onClick={() => navigateFromProfileMenu("/app/therapist")}
+                                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-(--text) transition-colors hover:bg-(--input)"
                                 >
                                     <Icon src={personIcon} size={16} color="var(--secondary)" />
                                     Abrir perfil

@@ -1,12 +1,21 @@
-import { useNavigate } from "react-router-dom";
 import Panel from "./Panel";
 import PatientCardItem from "./PatientCardItem";
 import calendar from "../../assets/icons/calendar.svg";
 import diagnostic from "../../assets/icons/diagnostic.svg";
 import clock from "../../assets/icons/clock.svg";
 import { formatDate } from "../../utils/formatDates";
+import ProfilePicture from "./ProfilePicture";
+import Button from "./Button";
 
-export default function PatientCard({ color, patient }) {
+export default function PatientCard({
+  color,
+  patient,
+  onClick,
+  onActionClick,
+  showActionButton = false,
+  actionButtonText = "",
+  actionDescription = "",
+}) {
   const { id, name } = patient;
   const latestSession = (patient.games ?? [])
     .flatMap((game) => game.notes ?? [])
@@ -16,17 +25,22 @@ export default function PatientCard({ color, patient }) {
       null,
     );
 
-  const navigate = useNavigate();
-  
+  const isClickable = typeof onClick === "function";
+
   return (
-    <Panel className="flex min-w-0 flex-col gap-3 p-4 transition-colors duration-200 hover:bg-(--input) sm:p-5 lg:p-6" onClick={() => navigate(`/app/patients/${id}`)}>
+    <Panel
+      className={`flex min-w-0 flex-col gap-5 p-4 sm:p-5 lg:p-6 ${
+        isClickable ? "cursor-pointer transition-colors duration-200 hover:bg-(--input)" : ""
+      }`}
+      onClick={onClick}
+    >
       <section className="flex items-center gap-2">
-        <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white sm:h-11 sm:w-11"
-          style={{ backgroundColor: color, fontFamily: '"Onest", "Inter", sans-serif' }}
-        >
-          {patient.getInitials()}
-        </span>
+        <ProfilePicture
+          name={name}
+          backgroundColor={color}
+          textColor="white"
+          className="h-10 w-10 font-[Onest] text-sm sm:h-11 sm:w-11"
+        />
         <div className="flex flex-col justify-center">
           <h4 className="text-[15px] font-bold text-(--text) sm:text-[16px]">{name}</h4>
           <span className="text-xs text-(--secondary)">Prontuário {id}</span>
@@ -52,6 +66,25 @@ export default function PatientCard({ color, patient }) {
           />
         </div>
       </section>
+      {showActionButton && (
+        <div className="mt-auto flex flex-col gap-1.75">
+          <Button
+            type="primary"
+            className="w-full"
+            onClick={(event) => {
+              event.stopPropagation();
+              onActionClick?.(event);
+            }}
+          >
+            {actionButtonText}
+          </Button>
+          {typeof actionDescription === "string" && actionDescription.trim() !== "" && (
+            <p className="text-left text-[11px] text-(--secondary)">
+              {actionDescription}
+            </p>
+          )}
+        </div>
+      )}
     </Panel>
   );
 }

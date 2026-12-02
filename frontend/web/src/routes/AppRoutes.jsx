@@ -7,6 +7,7 @@ import ViewPatient from "../pages/ViewPatient";
 import PatientGames from "../pages/PatientGames";
 import PatientGamesHistory from "../pages/PatientGamesHistory";
 import PatientSettings from "../pages/PatientSettings";
+import Profile from "../pages/Profile";
 import TherapistSettings from "../pages/TherapistSettings";
 
 export default function AppRoutes() {
@@ -22,6 +23,7 @@ export default function AppRoutes() {
         <Route path="patients/games/:id" element={<PatientGames />} />
         <Route path="patients/games/history" element={<PatientGamesHistory />} />
         <Route path="patients/settings/:id" element={<PatientSettings />} />
+        <Route path="therapist" element={<Profile />} />
         <Route path="settings" element={<TherapistSettings />} />
       </Route>
     </Routes>
