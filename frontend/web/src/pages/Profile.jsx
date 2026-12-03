@@ -29,17 +29,17 @@ export default function Profile() {
                 <span className="text-[11px] text-(--secondary)">Vínculos atuais no sistema</span>
             </article>
         </Panel>
-        <div className="flex gap-6">
-            <div className="flex flex-col gap-5 w-1/3">
+        <div className="flex flex-col sm:flex-row gap-6">
+            <div className="flex flex-col gap-5 w-full sm:w-2/3 lg:w-1/3">
                 <Panel className="flex flex-col gap-3 p-6">
                     <PanelTitle>Sobre mim</PanelTitle>
-                    <p className="text-sm text-(--text) leading-[1.75]">Acredito no potencial do brincar para tornar a reabilitação mais acolhedora e significativa. Busco adaptar as atividades às necessidades de cada pessoa, respeitando seu ritmo e seus objetivos.</p>
+                    <p className="text-xs sm:text-sm text-(--text) leading-[1.75]">Acredito no potencial do brincar para tornar a reabilitação mais acolhedora e significativa. Busco adaptar as atividades às necessidades de cada pessoa, respeitando seu ritmo e seus objetivos.</p>
                 </Panel>
             </div>
             <Panel className="flex flex-col gap-4 p-6">
                 <div className="flex flex-col gap-1">
                     <PanelTitle>Pacientes sob responsabilidade</PanelTitle>
-                    <h3 className="text-[13px] text-(--secondary)">Pacientes Acompanhados por Fábio Oliveira</h3>
+                    <h3 className="text-xs sm:text-[13px] text-(--secondary)">Pacientes Acompanhados por Fábio Oliveira</h3>
                 </div>
                 <Input
                     label="Pesquisar pacientes"

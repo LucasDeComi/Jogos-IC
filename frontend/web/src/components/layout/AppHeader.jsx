@@ -63,7 +63,7 @@ export default function Header() {
     }
 
     return (
-        <header className="mx-4 flex items-center justify-end border-b border-b-(--border) pt-3 pb-3 sm:mx-6 sm:pt-4 md:mx-8 md:justify-between md:pt-5 md:pb-4 xl:mx-10">
+        <header className="mx-4 flex items-center justify-end border-b border-b-(--border) pt-3 pb-3 sm:mx-6 sm:pt-4 md:mx-8 lg:justify-between md:pt-5 md:pb-4 xl:mx-10">
             <section className="hidden lg:flex items-center gap-2 lg:gap-3">
                 <Button
                     icon={menuIcon}
