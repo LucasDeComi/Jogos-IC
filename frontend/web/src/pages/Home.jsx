@@ -114,9 +114,9 @@ export default function Home() {
                         Ver todos os pacientes
                     </Button>
                 </div>
-                <div ref={patientScrollerRef} className="flex w-full gap-4 overflow-x-auto pb-2">
+                <div ref={patientScrollerRef} className="flex w-full items-stretch gap-4 overflow-x-auto pb-2">
                     {patients.length > 0 ? patients.map((patient, index) => (
-                        <div key={patient.id} className="w-90 shrink-0">
+                        <div key={patient.id} className="grid w-[85vw] max-w-90 shrink-0">
                             <PatientCard
                                 color={profileColorValues[index % profileColorValues.length]}
                                 patient={patient}
@@ -138,17 +138,22 @@ export default function Home() {
                         subtitle="Mais recentes primeiro"
                         icon={session}
                     />
-                    <div className="w-full overflow-x-auto">
-                        <table className="w-full min-w-105 border-separate border-spacing-y-2">
+                    <div className="w-full min-w-0">
+                        <table className="w-full table-fixed border-separate border-spacing-y-2">
+                            <colgroup>
+                                <col className="w-1/2" />
+                                <col className="w-[28%]" />
+                                <col className="w-[22%]" />
+                            </colgroup>
                             <thead>
                                 <tr>
-                                    <TableHeaderCell className="rounded-l-lg bg-(--background) px-3 py-2">
+                                    <TableHeaderCell className="rounded-l-lg bg-(--background) px-1.5 py-2 text-[10px] sm:px-3 sm:text-[13px]">
                                         Jogo e paciente
                                     </TableHeaderCell>
-                                    <TableHeaderCell className="bg-(--background) px-3 py-2">
+                                    <TableHeaderCell className="bg-(--background) px-1.5 py-2 text-[10px] sm:px-3 sm:text-[13px]">
                                         Data
                                     </TableHeaderCell>
-                                    <TableHeaderCell className="rounded-r-lg bg-(--background) px-3 py-2">
+                                    <TableHeaderCell className="rounded-r-lg bg-(--background) px-1.5 py-2 text-[10px] sm:px-3 sm:text-[13px]">
                                         Hora
                                     </TableHeaderCell>
                                 </tr>
@@ -173,28 +178,28 @@ export default function Home() {
                                             }}
                                             className="cursor-pointer transition-colors hover:bg-(--transparent) focus-visible:outline-2 focus-visible:outline-(--link)"
                                         >
-                                            <td className="rounded-l-lg border-b border-(--border) px-3 py-2.5">
-                                                <div className="flex min-w-0 items-center gap-2.5">
+                                            <td className="rounded-l-lg border-b border-(--border) px-1.5 py-2.5 sm:px-3">
+                                                <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
                                                     <span
-                                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+                                                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9"
                                                         style={{ backgroundColor: record.game?.color ?? "var(--transparent)" }}
                                                     >
-                                                        <img src={gameIcon} alt="" className="h-5 w-5" />
+                                                        <img src={gameIcon} alt="" className="h-4 w-4 sm:h-5 sm:w-5" />
                                                     </span>
                                                     <span className="flex min-w-0 flex-col">
-                                                        <span className="truncate text-sm font-bold text-(--text)">
+                                                        <span className="truncate text-[11px] font-bold text-(--text) sm:text-sm">
                                                             {gameTitle}
                                                         </span>
-                                                        <span className="truncate text-xs text-(--secondary)">
+                                                        <span className="truncate text-[10px] text-(--secondary) sm:text-xs">
                                                             {record.patient.name}
                                                         </span>
                                                     </span>
                                                 </div>
                                             </td>
-                                            <td className="border-b border-(--border) px-3 py-2.5 text-sm text-(--secondary)">
+                                            <td className="border-b border-(--border) px-1.5 py-2.5 text-[10px] leading-tight text-(--secondary) sm:px-3 sm:text-sm">
                                                 {formatDate(sessionDate)}
                                             </td>
-                                            <td className="rounded-r-lg border-b border-(--border) px-3 py-2.5 text-sm text-(--secondary)">
+                                            <td className="rounded-r-lg border-b border-(--border) px-1.5 py-2.5 text-[10px] leading-tight text-(--secondary) sm:px-3 sm:text-sm">
                                                 {formatTime(sessionDate)}
                                             </td>
                                         </tr>
