@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { PatientContext } from "../context/PatientContext";
 import { profileColorValues } from "../utils/colors";
+import BackLink from "../components/ui/BackLink";
 import Title from "../components/ui/Title";
 import Description from "../components/ui/Description";
 import Button from "../components/ui/Button";
@@ -15,6 +16,7 @@ export default function PatientList() {
 
   return (
     <section className="flex flex-col items-start gap-5 sm:gap-7.5">
+      <BackLink to="/app/home">Voltar para a página inicial</BackLink>
       <div className="flex w-full flex-col items-start gap-4 sm:flex-row sm:justify-between">
         <div className="flex flex-col gap-2">
           <Title>Pacientes</Title>

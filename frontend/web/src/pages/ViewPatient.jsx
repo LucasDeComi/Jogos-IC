@@ -1,5 +1,5 @@
-import { useContext, useEffect, useState } from "react";
-import { useParams, useNavigate, Link, useSearchParams } from "react-router-dom";
+import { useContext, useEffect, useRef, useState } from "react";
+import { useParams, useNavigate, Link, useLocation, useSearchParams } from "react-router-dom";
 import Swal from "sweetalert2";
 import { PatientContext } from "../context/PatientContext";
 import { GameContext } from "../context/GameContext";
@@ -48,6 +48,7 @@ export default function ViewPatient() {
   const formatter = new Intl.DateTimeFormat("pt-BR");
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const requestedGameId = searchParams.get("game") ?? "";
   const requestedSessionId = searchParams.get("session");
@@ -74,9 +75,12 @@ export default function ViewPatient() {
       ? `${requestedGameId}:${requestedSessionId}`
       : null,
   );
-  const [isEditingNote, setIsEditingNote] = useState(false);
+  const [isEditingNote, setIsEditingNote] = useState(
+    searchParams.get("edit") === "true",
+  );
   const [noteContent, setNoteContent] = useState("");
   const [nextConduct, setNextConduct] = useState("");
+  const clinicalNotesRef = useRef(null);
   const colors = blockColors();
   const hasSelectedSession = (patient?.games ?? []).some(
     (patientGame, gameId) =>
@@ -112,6 +116,25 @@ export default function ViewPatient() {
       document.body.style.overflow = originalOverflow;
     };
   }, [hasSelectedSession, isEditingNote]);
+
+  useEffect(() => {
+    if (
+      location.hash !== "#clinical-notes" ||
+      !hasSelectedSession ||
+      !isEditingNote
+    ) {
+      return undefined;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      clinicalNotesRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [hasSelectedSession, isEditingNote, location.hash, location.key]);
 
   if (!patient) {
     return null;
@@ -749,7 +772,11 @@ export default function ViewPatient() {
                 />
               </section>
               {isEditingNote ? (
-                <section className="flex flex-col gap-4 w-full">
+                <section
+                  id="clinical-notes"
+                  ref={clinicalNotesRef}
+                  className="flex scroll-mt-24 flex-col gap-4 w-full"
+                >
                   <TextArea
                     label="Observação clínica"
                     placeholder="Descreva a participação, os avanços e as dificuldades observadas durante a atividade."

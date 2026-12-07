@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "../pages/Login";
 import AppLayout from "../layouts/AppLayout";
+import Home from "../pages/Home";
 import PatientList from "../pages/PatientList";
 import RegisterPatient from "../pages/RegisterPatient";
 import ViewPatient from "../pages/ViewPatient";
@@ -16,7 +17,8 @@ export default function AppRoutes() {
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<Login />} />
       <Route path="/app" element={<AppLayout />}>
-        <Route index element={<Navigate to="/app/patients" replace />} />
+        <Route index element={<Navigate to="/app/home" replace />} />
+        <Route path="home" element={<Home />} />
         <Route path="patients" element={<PatientList />} />
         <Route path="patients/register" element={<RegisterPatient />} />
         <Route path="patients/:id" element={<ViewPatient />} />

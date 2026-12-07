@@ -4,6 +4,7 @@ import { TherapistContext } from "../../context/TherapistContext";
 import Link from "../ui/AsideLink";
 import Icon from "../ui/Icon";
 import logo from "../../assets/icons/darkLogo.png";
+import home from "../../assets/icons/home.svg";
 import patients from "../../assets/icons/patients.svg";
 import person from "../../assets/icons/person.svg";
 import settings from "../../assets/icons/settings.svg";
@@ -50,6 +51,9 @@ export default function Aside() {
         </div>
         <nav aria-label="Navegação principal" className="flex h-full w-full flex-col justify-between">
           <div className="flex w-full flex-col gap-2">
+            <Link to="/app/home" icon={home} collapsed={isCollapsed}>
+              Início
+            </Link>
             <Link to="/app/patients" icon={patients} collapsed={isCollapsed}>
               Pacientes
             </Link>
@@ -72,6 +76,10 @@ export default function Aside() {
         aria-label="Navegação principal"
         className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-1 border-t border-(--border) bg-(--panel) px-2 pt-2 pb-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] md:hidden"
       >
+        <NavLink to="/app/home" className={mobileLinkClass}>
+          <Icon src={home} size={19} color="currentColor" />
+          <span>Início</span>
+        </NavLink>
         <NavLink to="/app/patients" className={mobileLinkClass}>
           <Icon src={patients} size={19} color="currentColor" />
           <span>Pacientes</span>
