@@ -7,6 +7,7 @@ import Button from "../ui/HeaderButton";
 import Select from "../ui/Select";
 import Panel from "../ui/Panel";
 import Icon from "../ui/Icon";
+import Input from "../ui/Input";
 import menuIcon from "../../assets/icons/menu.svg";
 import lightIcon from "../../assets/icons/light.svg";
 import darkIcon from "../../assets/icons/dark.svg";
@@ -14,9 +15,11 @@ import settingsIcon from "../../assets/icons/settings.svg";
 import arrow from "../../assets/icons/arrow.svg";
 import personIcon from "../../assets/icons/person.svg";
 import quitIcon from "../../assets/icons/quit.svg";
+import searchIcon from "../../assets/icons/search.svg";
 
 export default function Header() {
     const { therapist, setTherapistTheme, toggleSidebar } = useContext(TherapistContext);
+    const [searchValue, setSearchValue] = useState("");
     const [systemPrefersDark, setSystemPrefersDark] = useState(
         () => window.matchMedia("(prefers-color-scheme: dark)").matches,
     );
@@ -63,8 +66,8 @@ export default function Header() {
     }
 
     return (
-        <header className="mx-4 flex items-center justify-end border-b border-b-(--border) pt-3 pb-3 sm:mx-6 sm:pt-4 md:mx-8 lg:justify-between md:pt-5 md:pb-4 xl:mx-10">
-            <section className="hidden lg:flex items-center gap-2 lg:gap-3">
+        <header className="mx-4 flex flex-col items-stretch gap-3 border-b border-b-(--border) pt-3 pb-3 sm:mx-6 sm:pt-4 md:mx-8 md:pt-5 md:pb-4 lg:flex-row lg:items-center lg:justify-between lg:gap-4 xl:mx-10">
+            <section className="hidden shrink-0 items-center gap-2 lg:flex lg:gap-3">
                 <Button
                     icon={menuIcon}
                     onClick={toggleSidebar}
@@ -72,7 +75,23 @@ export default function Header() {
                     title={therapist.isSidebarCollapsed ? "Expandir barra lateral" : "Recolher barra lateral"}
                 />
             </section>
-            <section className="flex items-center gap-2 sm:gap-3">
+            <section className="order-2 flex w-full min-w-0 items-center gap-2 lg:order-0 lg:w-auto lg:flex-[0_1_33%] lg:px-4 xl:px-6">
+                <Input
+                    className="min-w-0 flex-1"
+                    inputClassName="px-3.5 py-2.5 sm:px-3.5 sm:py-2.5"
+                    icon={searchIcon}
+                    iconColor="var(--link)"
+                    placeholder="Buscar pacientes, jogos ou terapeutas..."
+                    value={searchValue}
+                    onChange={(event) => setSearchValue(event.target.value)}
+                />
+                {searchValue.trim() && (
+                    <Button className="shrink-0" ariaLabel="Buscar">
+                        Buscar
+                    </Button>
+                )}
+            </section>
+            <section className="order-1 flex w-full items-center justify-end gap-2 sm:gap-3 lg:order-0 lg:w-auto lg:shrink-0 lg:justify-start">
                 <Select
                     containerClassName="w-fit max-w-40 shrink-0 sm:max-w-none"
                     className="rounded-[10px] py-2 font-semibold"
@@ -87,9 +106,7 @@ export default function Header() {
                     <option value="dark">Escuro</option>
                     <option value="auto">Automático</option>
                 </Select>
-                <div className="hidden sm:block">
-                    <Button icon={settingsIcon} onClick={() => navigate("/app/settings")} />
-                </div>
+                <Button icon={settingsIcon} onClick={() => navigate("/app/settings")} />
                 <div className="relative" ref={profileMenuRef}>
                     <Panel className="w-auto p-0 rounded-xl">
                         <button

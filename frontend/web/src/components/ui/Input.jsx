@@ -11,6 +11,8 @@ export default function Input({
   className = "",
   onChange = () => {},
   icon = null,
+  iconColor = "var(--secondary)",
+  inputClassName = "",
   autoComplete,
 }) {
   const [showPassword, setShowPassword] = useState(false);
@@ -26,7 +28,7 @@ export default function Input({
       <div className="flex w-full items-center overflow-hidden rounded-lg bg-(--input) border border-(--border)">
         {icon && (
           <div className="flex h-10 w-10 shrink-0 items-center justify-center sm:h-11 sm:w-11">
-            <Icon src={icon} size={15} color="var(--secondary)" />
+            <Icon src={icon} size={15} color={iconColor} />
           </div>
         )}
 
@@ -36,7 +38,7 @@ export default function Input({
           autoComplete={autoComplete}
           value={value}
           onChange={onChange}
-          className="w-full border-0 bg-transparent p-2 text-[13px] text-(--text) outline-none placeholder-[#A0AEC0] sm:p-2.5 sm:text-sm"
+          className={`w-full min-w-0 border-0 bg-transparent p-2 text-[13px] text-(--text) outline-none placeholder-[#A0AEC0] sm:p-2.5 sm:text-sm ${inputClassName}`}
         />
 
         {type === "password" && (
