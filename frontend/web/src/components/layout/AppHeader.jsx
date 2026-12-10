@@ -65,6 +65,11 @@ export default function Header() {
         navigate(path);
     }
 
+    function handleSearch() {
+        const searchParams = new URLSearchParams({ q: searchValue.trim() });
+        navigate(`/app/search?${searchParams}`);
+    }
+
     return (
         <header className="mx-4 flex flex-col items-stretch gap-3 border-b border-b-(--border) pt-3 pb-3 sm:mx-6 sm:pt-4 md:mx-8 md:pt-5 md:pb-4 lg:flex-row lg:items-center lg:justify-between lg:gap-4 xl:mx-10">
             <section className="hidden shrink-0 items-center gap-2 lg:flex lg:gap-3">
@@ -86,7 +91,7 @@ export default function Header() {
                     onChange={(event) => setSearchValue(event.target.value)}
                 />
                 {searchValue.trim() && (
-                    <Button className="shrink-0" ariaLabel="Buscar">
+                    <Button className="shrink-0" ariaLabel="Buscar" onClick={handleSearch}>
                         Buscar
                     </Button>
                 )}

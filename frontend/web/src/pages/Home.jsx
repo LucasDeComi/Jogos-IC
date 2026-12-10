@@ -101,10 +101,7 @@ export default function Home() {
             </section>
             <section className="flex flex-col gap-3">
                 <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-2.5">
-                        <Subtitle>Pacientes</Subtitle>
-                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-(--transparent) text-xs font-semibold text-(--primary)">{patients.length}</span>
-                    </div>
+                    <Subtitle count={patients.length}>Pacientes</Subtitle>
                     <Button
                         type="edit"
                         className="flex-row-reverse bg-(--panel)"

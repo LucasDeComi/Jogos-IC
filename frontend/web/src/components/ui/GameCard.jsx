@@ -12,6 +12,7 @@ export default function GameCard({
   toolButtons = false,
   color,
   name,
+  description = "",
   category,
   skill,
   difficulty,
@@ -93,6 +94,9 @@ export default function GameCard({
               </CardItem>
             ))}
           </div>
+          {description && (
+            <p className="text-sm text-(--secondary)">{description}</p>
+          )}
         </div>
       </div>
       {toolButtons && (

@@ -3,6 +3,7 @@ import PatientCardItem from "./PatientCardItem";
 import calendar from "../../assets/icons/calendar.svg";
 import diagnostic from "../../assets/icons/diagnostic.svg";
 import clock from "../../assets/icons/clock.svg";
+import userIcon from "../../assets/icons/userIcon.svg";
 import { formatDate } from "../../utils/formatDates";
 import ProfilePicture from "./ProfilePicture";
 import Button from "./Button";
@@ -15,6 +16,8 @@ export default function PatientCard({
   showActionButton = false,
   actionButtonText = "",
   actionDescription = "",
+  variant = "default",
+  responsibleTherapist = null,
 }) {
   const { id, name } = patient;
   const latestSession = (patient.games ?? [])
@@ -47,25 +50,44 @@ export default function PatientCard({
         </div>
       </section>
       <hr />
-      <section className="grid grid-cols-2 items-start gap-x-3 gap-y-4 sm:flex sm:justify-between sm:items-center">
-        <PatientCardItem
-          icon={calendar}
-          title="IDADE"
-          value={`${patient.getAge()} anos`}
-        />
-        <PatientCardItem
-          icon={diagnostic}
-          title="DIAGNÓSTICO"
-          value={patient.diagnosis || "Não informado"}
-        />
-        <div className="col-span-2 sm:col-span-1">
+      {variant === "search" ? (
+        <section
+          className={`grid w-full ${responsibleTherapist ? "grid-cols-2" : "grid-cols-1"} items-start gap-x-3 gap-y-4`}
+        >
           <PatientCardItem
-            icon={clock}
-            title="ÚLTIMA SESSÃO"
-            value={latestSession ? formatDate(latestSession) : "—"}
+            icon={calendar}
+            title="IDADE"
+            value={`${patient.getAge()} anos`}
           />
-        </div>
-      </section>
+          {responsibleTherapist && (
+            <PatientCardItem
+              icon={userIcon}
+              title="TERAPEUTA RESPONSÁVEL"
+              value={responsibleTherapist}
+            />
+          )}
+        </section>
+      ) : (
+        <section className="grid grid-cols-2 items-start gap-x-3 gap-y-4 sm:flex sm:justify-between sm:items-center">
+          <PatientCardItem
+            icon={calendar}
+            title="IDADE"
+            value={`${patient.getAge()} anos`}
+          />
+          <PatientCardItem
+            icon={diagnostic}
+            title="DIAGNÓSTICO"
+            value={patient.diagnosis || "Não informado"}
+          />
+          <div className="col-span-2 sm:col-span-1">
+            <PatientCardItem
+              icon={clock}
+              title="ÚLTIMA SESSÃO"
+              value={latestSession ? formatDate(latestSession) : "—"}
+            />
+          </div>
+        </section>
+      )}
       {showActionButton && (
         <div className="mt-auto flex flex-col gap-1.75">
           <Button
