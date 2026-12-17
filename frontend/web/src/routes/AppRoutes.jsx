@@ -11,6 +11,7 @@ import PatientGamesHistory from "../pages/PatientGamesHistory";
 import PatientSettings from "../pages/PatientSettings";
 import Profile from "../pages/Profile";
 import TherapistSettings from "../pages/TherapistSettings";
+import GameTest from "../pages/GameTest";
 
 export default function AppRoutes() {
   return (
@@ -30,6 +31,7 @@ export default function AppRoutes() {
         <Route path="therapist" element={<Profile />} />
         <Route path="settings" element={<TherapistSettings />} />
       </Route>
+      <Route path="/game" element={<GameTest />} />
     </Routes>
   )
 }
