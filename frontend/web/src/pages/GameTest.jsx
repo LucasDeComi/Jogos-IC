@@ -1,6 +1,13 @@
 import { useState } from "react";
 import PhaserGame from "../components/game/PhaserGame";
 
+function formatDuration(totalSeconds) {
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
 export default function Games() {
     const [result, setResult] = useState(null);
     const theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -59,6 +66,12 @@ export default function Games() {
                             <div className="rounded-md bg-(--background) p-3">
                                 <dt className="text-xs text-(--secondary)">Não respondidas</dt>
                                 <dd className="mt-1 text-sm font-semibold">{result.incomplete}</dd>
+                            </div>
+                            <div className="rounded-md bg-(--background) p-3">
+                                <dt className="text-xs text-(--secondary)">Tempo</dt>
+                                <dd className="mt-1 text-sm font-semibold">
+                                    {formatDuration(result.durationSeconds)}
+                                </dd>
                             </div>
                             <div className="rounded-md bg-(--background) p-3">
                                 <dt className="text-xs text-(--secondary)">Concluído em</dt>
